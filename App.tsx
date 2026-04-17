@@ -6,7 +6,11 @@
  */
 
 import { NewAppScreen } from '@react-native/new-app-screen';
+import  AppNavigator from "./navigation/AppNavigator";
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { Provider } from 'react-redux';
+import { store } from './store/store';
+
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
@@ -24,15 +28,12 @@ function App() {
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+ // const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+  return (  
+      <Provider store={store}>
+       <AppNavigator/>
+      </Provider>
   );
 }
 
